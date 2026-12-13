@@ -16,8 +16,9 @@ function section(k,y){const m=dayMap(k),days=Object.keys(m).filter(d=>d.startsWi
  const rows=(p)=>days.filter(d=>d.startsWith(p)),tot=p=>rows(p).reduce((s,d)=>s+m[d].v,0),show=v=>rise?v+' successful':val(k,v);
  const monthly=MON.map((n,i)=>{const p=y+'-'+String(i+1).padStart(2,'0');return[n,String(rows(p).length),String(rows(p).reduce((s,d)=>s+m[d].es.length,0)),show(tot(p))+(rise?', '+(rows(p).length-tot(p))+' unsuccessful':'')]});
  monthly.push([{text:'Year',bold:true},String(days.length),String(days.reduce((s,d)=>s+m[d].es.length,0)),{text:show(tot(y))+(rise?', '+(days.length-tot(y))+' unsuccessful':''),bold:true}]);
- const cols=d=>{const o=m[d],l=level(k,o);return l==='x'?'#a4554f':l?mix(HUE[k],[0,.35,.55,.78,1][l]):'#e4e8ed'};
+ const cols=d=>{const o=m[d],l=level(k,o);return l==='x'?'#a4554f':l=='m'?mix(HUE[k],.2):l?mix(HUE[k],[0,.35,.55,.78,1][l]):'#e4e8ed'};
  const legend=rise?[['#e4e8ed','No record'],['#a4554f','Missed'],[HUE[k],'Woke at 05:00']]:[['#e4e8ed','None'],...LIM[k].map((x,i)=>[mix(HUE[k],[.35,.55,.78,1][i]),(i?x:1)+(LIM[k][i+1]?' to '+(LIM[k][i+1]-1):'+')+(hrs?' min':' pages')])];
+ const h=pseudo().filter(e=>e.cat==k&&e.end.startsWith(y)),hv=h.reduce((t,e)=>t+Math.round(e.amount*(hrs?60:1)),0);if(h.length)monthly.push(['Without exact date','',String(h.length),val(k,hv)],[{text:'Year including these',bold:true},'','',val(k,tot(y)+hv)]);
  return[heat(y,cols,legend),{text:'Daily records',style:'h2'},table(head,body,widths),{text:'Monthly summary',style:'h2'},table(['Month','Recorded days','Entries','Total'],monthly,['*',80,60,160])]}
 async function jpeg(url){const i=await createImageBitmap(await(await fetch(url)).blob()),c=document.createElement('canvas');c.width=Math.min(900,i.width);c.height=i.height*c.width/i.width;c.getContext('2d').drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
 async function report(y,full){D=compute();const H=t=>({text:t,style:'h1',tocItem:true,pageBreak:'before'}),maps=Object.keys(C).map(dayMap),air=D.air.filter(a=>a.end.startsWith(y)).sort((a,b)=>a.end.localeCompare(b.end)),now=statPairs(y),all=statPairs(''),prev=String(y-1);
