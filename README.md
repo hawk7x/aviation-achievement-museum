@@ -2,6 +2,10 @@
 
 Plain HTML, CSS and JavaScript. No framework, no server-side code, no accounts, no API keys.
 
+## Live Project
+
+[https://aviation-achievement-museum.netlify.app/](https://aviation-achievement-museum.netlify.app/)
+
 ## Run locally
 1. Install Node.js 18 or newer.
 2. In this folder run `npm start` (dist/ is already built, so no install is needed).
@@ -10,11 +14,13 @@ Plain HTML, CSS and JavaScript. No framework, no server-side code, no accounts, 
 Do not open index.html by double-clicking it.
 
 ## Rebuild after editing src/
-    npm install
-    npm run build
+```bash
+npm install
+npm run build
+```
 
 ## Deploy
-Upload the contents of `dist/` to any static host with HTTPS (Netlify, Cloudflare Pages, Vercel, GitHub Pages).
+Upload the contents of `dist/` to any static host with HTTPS (Netlify, Cloudflare Pages, Vercel, GitHub Pages).  
 Build command `npm run build`, output folder `dist`. Choose your final address BEFORE importing data.
 
 ## Move your data (in this order)
@@ -28,15 +34,22 @@ Build command `npm run build`, output folder `dist`. Choose your final address B
 - Records, notes, book details, photos: localStorage (roughly 5 MB limit).
 - Archive documents and their search text: IndexedDB.
 - Each browser, device and web address has separate storage. There is no sync and no login.
-  Visitors to your deployed site see their own empty museum, not yours.
+- Visitors to your deployed site see their own empty museum, not yours.
 - Clearing site data deletes everything. Export both backups regularly.
 
 ## Layout
-    src/index.html    page shell          src/app.js      hangars, rewards, calendars, settings, backup
-    src/styles.css    styles              src/archive.js  statistics, annual reports, personal archive
-    src/standalone.js downloads           src/report.js   annual PDF export
-    src/history.js    historical archive
-    scripts/build.js  build               server.js       local web server
+```text
+src/index.html    page shell
+src/app.js        hangars, rewards, calendars, settings, backup
+src/styles.css    styles
+src/archive.js    statistics, annual reports, personal archive
+src/standalone.js downloads
+src/report.js     annual PDF export
+src/history.js    historical archive
+scripts/build.js  build
+server.js         local web server
+```
 
 `my-photos/` holds the two photos you had uploaded (Gripen, Su-35). It is not part of the deployed site.
-`original/` is the unchanged Claude version, for reference.
+
+`original/` is the unchanged original version, for reference.
